@@ -2,12 +2,12 @@ Header set Access-Control-Allow-Origin *
 Options +FollowSymLinks
 RewriteEngine on
 
-# Set default value if none of the other rules match
-#SetEnvIf Request_URI ^.*$ SYNTAX=ttl
-#SetEnvIf Accept ^.*application/rdf\+xml.* SYNTAX=rdf
-SetEnvIf Accept ^.*application/rdf\+xml.* SYNTAX=owl
-#SetEnvIf Accept ^.*text/turtle.* SYNTAX=ttl
-SetEnvIf Accept ^.*text/html.* SYNTAX=html
+# The ontologies are in RDF/XML only (.owl): RDF/XML to every request (RDF/XML or
+# Turtle asked, */*, no Accept header), but the documentation (LODE) to those
+# that ask for HTML (e.g. a browser) and not for RDF
+SetEnvIf Request_URI ^.*$ SYNTAX=owl
+SetEnvIf Accept text/html SYNTAX=html
+SetEnvIf Accept (application/rdf\+xml|text/turtle) SYNTAX=owl
 
 SetEnvIf Request_URI ^.*$ ROOT_URL=https://raw.githubusercontent.com/hacid-project/hacid-ontologies/main/
 SetEnvIf Request_URI ^.*$ MDX_URL=https://raw.githubusercontent.com/hacid-project/medical-knowledge-graph/main/ontologies/medical-dx/
